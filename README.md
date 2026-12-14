@@ -27,6 +27,6 @@ The default workflow uses the instructor's recorded OpenAI run. A live API run n
 | [11 OpenAI](11_openai.ipynb) | Inspect the zero-shot prompt and run the live classifier if authorized. |
 | [14 ViT](14_vit.ipynb) | Fine-tune a Vision Transformer and save predictions for the test videos. |
 | [12 Evaluation](12_evaluate.ipynb) | Compare performance, confusion matrices, and errors on the fixed test set. |
-| [15 Score an image](15_score_image.ipynb) | Score your upload or a corpus image with ViT and optionally GPT. |
+| [15 Score an image](15_score_image.ipynb) | Score an upload or corpus image, inspect a ViT occlusion heatmap, and optionally compare GPT. |
 
 This repo uses the actual class study and requires its JupyterHub mount. Keep study data, notebook outputs, and credentials in your private workspace. Notebook code is adapted from [fs-vsma-26](https://github.com/michaelachmann/fs-vsma-26) and distributed under the [GNU GPL v3](LICENSE).

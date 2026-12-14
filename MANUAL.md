@@ -80,6 +80,12 @@ Run [15 Score an image](15_score_image.ipynb). Choose **Upload image** to open t
 
 For a side-by-side GPT result, set `enable_gpt_image_widget = true` in your local settings, rerun the notebook, and then select **Also send this image to OpenAI** before pressing **Score image**. The checkbox controls the selected image only. For an exploratory upload, the two predictions are model outputs without a reference label and do not enter the test metrics. The ViT probability is its softmax output; it has not been calibrated as a probability of actual AI generation.
 
+### Explain an individual ViT prediction
+
+Select **Explain the ViT prediction** in Notebook 15. The notebook masks one tile at a time in the resized model input, using the image's mean color as the replacement. It measures the change in probability for the label that the original image received. Red shows where masking lowered that probability. Blue shows where masking raised it. The scale is in percentage points. [Occlusion method](https://captum.ai/api/occlusion.html)
+
+Take a ViT error from Notebook 12 and score its `item_id` in Notebook 15 with the same model. Compare it with a correct case. Inspect whether the strongest tiles contain the subject, a watermark, subtitles, or background. Check the original video if the frame omits relevant context. A heatmap can suggest what to investigate. Its result depends on the mask and grid, and it does not establish a video's production history or explain GPT's decision.
+
 ## 9. Share code and results responsibly
 
 The GitHub repository is for notebooks, documentation, and the example settings file. The JupyterHub class bundle contains the real exports, source mappings, frame images, and recorded predictions and weights. Keep them on the course server. A corpus ID can identify a real post. A stable coder pseudonym also remains linkable across items, so keep item-level rating tables private.
