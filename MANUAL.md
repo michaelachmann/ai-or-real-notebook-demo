@@ -76,7 +76,7 @@ Look at the per-class metrics and error table. Use the test split's majority-lab
 
 ## 8. Score another image
 
-Run [15 Score an image](15_score_image.ipynb). Use the file picker or drop one JPEG, PNG or WebP into the upload area. You can also choose **Corpus image ID** and enter an exact `Image ID` from the seminar's `images.csv`; a study video ID selects its frozen midpoint frame. IDs remain strings. The widget shows the selected image and the binary ViT result. It uses your saved ViT when available, otherwise the released class checkpoint.
+Run [15 Score an image](15_score_image.ipynb). Choose **Upload image** to open the file picker. For drag-and-drop or clipboard paste, choose **Paste or drop image**. Click the drop area before pressing Ctrl+V or Cmd+V. If JupyterLab was already open when Notebook 00 installed the extension, reload the browser tab and rerun Notebook 15. The standard file picker also works in a tab that has yet to load the paste widget. You can also choose **Corpus image ID** and enter an exact `Image ID` from the seminar's `images.csv`; a study video ID selects its frozen midpoint frame. IDs remain strings. The widget shows the selected image and the binary ViT result. It uses your saved ViT when available, otherwise the released class checkpoint.
 
 For a side-by-side GPT result, set `enable_gpt_image_widget = true` in your local settings, rerun the notebook, and then select **Also send this image to OpenAI** before pressing **Score image**. The checkbox controls the selected image only. For an exploratory upload, the two predictions are model outputs without a reference label and do not enter the test metrics. The ViT probability is its softmax output; it has not been calibrated as a probability of actual AI generation.
 
