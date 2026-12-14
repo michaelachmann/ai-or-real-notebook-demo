@@ -86,7 +86,7 @@ Open [12 Evaluation](12_evaluate.ipynb). It uses your saved runs when available 
 - **Confusion matrix** rows are the reference labels and columns are predicted labels. The last column shows missing or invalid predictions. Sum a row to get that class's test support.
 - **Common coverage** uses the subset where every method made a valid prediction. Compare it with the full-test result to see whether failures changed the comparison.
 
-Look at the per-class metrics and error table. Use the test split's majority-label rate as a simple descriptive comparison. Check whether a model often predicts the dominant class. Discuss at least one error where the available frame may have omitted evidence and one where the classifier appears to have misread the frame. The test set is small and the reference records perceived generation. Report the test size, support, coverage, model versions, frame rule and reference construction alongside scores.
+Look at the per-class metrics and error table. The image gallery shows up to four distinct wrong-label cases, with the midpoint frame, human reference, and each available model prediction. Use the test split's majority-label rate as a simple descriptive comparison. Check whether a model often predicts the dominant class. Discuss at least one error where the available frame may have omitted evidence and one where the classifier appears to have misread the frame. The test set is small and the reference records perceived generation. Report the test size, support, coverage, model versions, frame rule and reference construction alongside scores.
 
 ## 8. Score another image
 
@@ -96,9 +96,9 @@ For a side-by-side GPT result, set `enable_gpt_image_widget = true` in your loca
 
 ### Explain an individual ViT prediction
 
-Select **Explain the ViT prediction** in Notebook 15. The notebook masks one tile at a time in the resized model input, using the image's mean color as the replacement. It measures the change in probability for the label that the original image received. Red shows where masking lowered that probability. Blue shows where masking raised it. The scale is in percentage points. [Occlusion method](https://captum.ai/api/occlusion.html)
+Select **Explain the ViT prediction** in Notebook 15. The notebook masks one tile at a time in the resized model input, using the image's mean color as the replacement. It measures the change in the score for the label chosen on the original image. The **Pro** panel boxes up to three regions where masking lowered that score. The **Con** panel boxes up to three regions where masking raised it. Each box gives the score change after masking in percentage points. Very small changes below 0.1 points are omitted. [Occlusion method](https://captum.ai/api/occlusion.html)
 
-Take a ViT error from Notebook 12 and score its `item_id` in Notebook 15 with the same model. Compare it with a correct case. Inspect whether the strongest tiles contain the subject, a watermark, subtitles, or background. Check the original video if the frame omits relevant context. A heatmap can suggest what to investigate. Its result depends on the mask and grid, and it does not establish a video's production history or explain GPT's decision.
+Take a ViT error from Notebook 12 and score its `item_id` in Notebook 15 with the same model. Compare it with a correct case. Inspect whether the strongest tiles contain the subject, a watermark, subtitles, or background. Check the original video if the frame omits relevant context. The highlighted regions can suggest what to investigate. Its result depends on the mask and grid, and it does not establish a video's production history or explain GPT's decision.
 
 ## 9. Share code and results responsibly
 
