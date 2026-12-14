@@ -1,0 +1,15 @@
+# Copy to local-settings.toml to override these defaults.
+# Keep the work directory outside this Git checkout.
+work_dir = "~/ai-or-real-course/v1"
+
+# Leave false to use the recorded class OpenAI results in Notebook 12.
+run_openai = false
+openai_model = "gpt-5.4-mini"
+
+# Enable separately for GPT scoring in Notebook 15.
+enable_gpt_image_widget = false
+
+# Reference and training settings.
+majority_vote = true
+min_coders = 3
+vit_epochs = 1

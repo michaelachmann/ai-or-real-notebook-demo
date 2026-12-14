@@ -1,0 +1,14 @@
+*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/MANUAL.md
+!/local-settings.example.toml
+!/00_setup.ipynb
+!/08_agreement.ipynb
+!/09_review_and_gold.ipynb
+!/10_frames_and_split.ipynb
+!/11_openai.ipynb
+!/12_evaluate.ipynb
+!/14_vit.ipynb
+!/15_score_image.ipynb
