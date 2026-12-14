@@ -13,3 +13,5 @@ enable_gpt_image_widget = false
 majority_vote = true
 min_coders = 3
 vit_epochs = 1
+vit_class_weights = true
+vit_augmentation = false

@@ -58,6 +58,20 @@ The images go to the configured OpenAI API during a live run. Setting `store=Fal
 
 Open a GPU workspace if available, then run [14 ViT](14_vit.ipynb). You can close the CPU workspace through the Hub control panel when switching. The notebook loads the pretrained ViT weights and image processor from the server model mount, initializes a classifier for `yes` and `no`, and updates model weights on training images. The default run is one epoch with a small batch. It can also run on CPU, with slower training.
 
+### Class weights and augmentation
+
+The notebook starts from the shared pretrained ViT checkpoint. During fine-tuning, the loss also uses class weights by default. These weights are a separate setting from the pretrained parameters. They are computed only from the training labels as `N / (K × class count)`, where `N` is the number of training images and `K` is the number of labels. A rare-class mistake contributes more to the loss per image. The test-set class balance and the evaluation metrics stay as observed.
+
+Try these `local-settings.toml` settings while keeping the split and seed fixed.
+
+| Trial | `vit_class_weights` | `vit_augmentation` |
+| --- | --- | --- |
+| Unweighted baseline | `false` | `false` |
+| Class weighting only, the default | `true` | `false` |
+| Class weighting plus light augmentation | `true` | `true` |
+
+Augmentation changes brightness and contrast by up to 5% on randomly perturbed training images. The preview shows what that can look like. Validation and test frames are unchanged. Cropping, mirroring, or strong color changes can alter study cues such as text and visual artifacts. Change one setting at a time and inspect validation macro-F1 and per-class errors. Save the held-out comparison for the selected setting. [Torchvision ColorJitter](https://docs.pytorch.org/vision/stable/generated/torchvision.transforms.ColorJitter.html)
+
 Training loss measures fit to the training labels during optimization. Validation macro-F1 is used to choose the epoch. After choosing it, the notebook predicts every test item and saves weights, processor configuration, predictions, and the settings used for that run. Use the same split and documented settings when you rerun it. To compare several settings fairly, choose among them with validation before reading the test results.
 
 Notebook 14 prints the run location under `~/ai-or-real-course/v1/vit-runs/`. Notebook 12 and Notebook 15 discover your latest saved run. If the GPU is busy, the previously trained class model remains available through the class release.
